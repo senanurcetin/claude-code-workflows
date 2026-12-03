@@ -3,6 +3,14 @@ import pathlib
 import re
 import sys
 
+
+def frontmatter_value(value: str) -> str:
+    value = value.strip()
+    if len(value) >= 2 and value[0] in ('"', "'") and value[0] == value[-1]:
+        return value[1:-1]
+    return value
+
+
 root = pathlib.Path(__file__).resolve().parent.parent
 errors = []
 # Claude Code loads only a file named exactly SKILL.md. Compare names with == rather than glob, which is
@@ -31,7 +39,7 @@ for skill in sorted(root.glob("skills/*/SKILL.md")):
     fields = dict(
         line.split(":", 1) for line in match.group(1).splitlines() if ":" in line
     )
-    fields = {k.strip(): v.strip() for k, v in fields.items()}
+    fields = {k.strip(): frontmatter_value(v) for k, v in fields.items()}
     if fields.get("name") != skill.parent.name:
         errors.append(f"{rel(skill)}: name must equal folder name '{skill.parent.name}'")
     if not fields.get("description"):
