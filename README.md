@@ -41,6 +41,7 @@ curl -fsSL https://raw.githubusercontent.com/senanurcetin/claude-code-workflows/
 Thanks to everyone who has improved this repository:
 
 - [@susheelg1197](https://github.com/susheelg1197): `check_repo.py` prints repository-relative paths (#12) and reports skill folders without an exact `SKILL.md` (#13).
+- [@Rainyyyyyyy111](https://github.com/Rainyyyyyyy111): `check_repo.py` accepts quoted `name` and `description` values in skill frontmatter (#14).
 
 ## License
 [MIT](LICENSE)
