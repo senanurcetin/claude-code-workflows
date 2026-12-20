@@ -27,10 +27,11 @@ fence_open = re.compile(r"(`{3,}|~{3,})")
 
 def outside_fences(text):
     """The lines of a Markdown text that are not inside a fenced code block. A fence opens on a line starting
-    with three or more backticks or tildes and closes on a line starting with at least as many of the same."""
+    with three or more backticks or tildes and closes on a line of at least as many of the same, which may
+    be followed by spaces or tabs."""
     fence = None
     for line in text.splitlines():
-        stripped = line.lstrip()
+        stripped = line.strip()
         if fence is None:
             opened = fence_open.match(stripped)
             if opened:
