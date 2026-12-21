@@ -18,3 +18,5 @@ jobs:
           python-version: "3.12"
       - name: Check skill frontmatter and Markdown links
         run: python scripts/check_repo.py
+      - name: Test the repository checker
+        run: python -m unittest discover -s tests -v
