@@ -2,6 +2,8 @@
 
 How I use [Claude Code](https://claude.com/claude-code) for open-source and data/ML engineering work, with links to public evidence you can check. Everything here is reusable under the MIT license.
 
+Maintained by [Senanur Çetin](https://senanur-cetin.vercel.app/). [Projects and case studies](https://senanur-cetin.vercel.app/projects).
+
 ## Contents
 
 | Path | What it is |
